@@ -1,31 +1,72 @@
-# 船橋パレタ チームサイト
+# Instagram リール自動投稿（船橋パレタ）
 
-ビルド不要の静的サイトです。GitHub Pages(Settings → Pages → Deploy from a branch → `main` / root)でそのまま公開できます。
+`posts.json` に「いつ・どの動画を・どのキャプションで」を書いておくと、
+GitHub Actions が毎時チェックして、公開時刻を過ぎたリールを自動で投稿します。
 
-## 更新のしかた
+## ファイル構成
 
-通常は **LINE から自動更新** します(`data/*.json` は自動で書き換わるので手で編集しません)。
+```
+soccer-teamsite/            ← 既存のサイトのリポジトリにそのまま追加
+├── post_reel.py            投稿スクリプト
+├── posts.json              投稿予定リスト
+├── reels/                  動画（.mp4）とカバー画像を置く
+└── .github/workflows/post-reels.yml
+```
 
-- チーム管理者向け: [automation/管理者向け使い方.md](automation/管理者向け使い方.md)
-- 設置手順(運営者向け): [automation/SETUP.md](automation/SETUP.md)
+動画は GitHub Pages で公開され、Instagram はその URL から動画を取りに来ます。
 
-自動化を設置するまでは、`data/schedule.json` / `data/matches.json` を手で編集しても動きます。
-登録フォームは `assets/config.js` の `formEndpoint` を設定するまで「受付準備中」になります。
+## 準備（最初に1回だけ）
 
-## デザインの方針
+1. **Instagram をプロアカウントにする**
+   アプリの設定 →「アカウントの種類とツール」→ ビジネスかクリエイターに切り替える。
 
-トップページ(`index.html` + `assets/home.css`)だけ見せるデザイン。予定表・練習試合・登録は、読みやすさ優先の地味な実務ページ(`assets/style.css`)。
+2. **Meta for Developers でアプリを作る**
+   - https://developers.facebook.com/ でアプリを作成し、「Instagram」の製品を追加する
+   - 「Instagram ログインによる API 設定」で自分の Instagram アカウントを追加する
+   - 権限 `instagram_business_basic` と `instagram_business_content_publish` を付ける
+   - アクセストークンを発行する（長期トークン、有効期限60日）
+   - 画面に出る Instagram の **ユーザーID** も控えておく
 
-## 個人情報の方針
+3. **GitHub に設定を登録する**
+   リポジトリの Settings → Secrets and variables → Actions で次を登録する。
 
-- 収集は チーム名・エリア・代表者の呼び名・連絡用メール のみ。電話番号・住所・名簿は集めない。
-- 登録チームはサイトに公開しない。登録情報は非公開のスプレッドシートにのみ保存し、このリポジトリにはコミットしない。
-- 選手の氏名・顔写真は本人同意なしに載せない。
+   | 種類 | 名前 | 値 |
+   |---|---|---|
+   | Secret | `IG_USER_ID` | Instagram のユーザーID |
+   | Secret | `IG_ACCESS_TOKEN` | 長期アクセストークン |
+   | Variable | `VIDEO_BASE_URL` | `https://make-a-information-site.github.io/soccer-teamsite/` |
 
-## ローカル確認
+4. **動作確認**
+   Actions タブ →「Instagram リール自動投稿」→ Run workflow で
+   `投稿せずに確認だけする` にチェックを入れて実行する。
 
-    python3 -m http.server 8000
+## 使い方（毎回）
 
-## 見た目を変えたのに反映されないとき
+1. 動画を `reels/` に入れる（縦 9:16、MP4、H.264、3秒〜90秒程度）
+2. `posts.json` に1件追加する
 
-ブラウザが古い CSS / JS を覚えていることがあります。`assets/` のファイルを変えたら、各 HTML の `?v=2` の数字を1つ増やしてください(例: `style.css?v=3`)。
+```json
+{
+  "id": "2027-01-slots",
+  "publish_at": "2027-01-08T19:00:00+09:00",
+  "video": "reels/slots-january.mp4",
+  "cover": "reels/slots-january-cover.jpg",
+  "caption": "【1月の練習試合 空き枠あります】..."
+}
+```
+
+3. push する。指定時刻の次の毎時5分ごろに投稿されます。
+
+投稿後は `posts.json` に `posted_at` と `permalink` が書き込まれます。
+失敗したときは `last_error` に理由が残り、次の実行で再挑戦します。
+止めたい投稿には `"skip": true` を付けてください。
+
+## 注意
+
+- **トークンの期限は60日**です。期限が切れる前に更新して、Secret を書き換えてください。
+  更新は次の URL をブラウザで開くだけです（`...` を今のトークンに置き換える）。
+  `https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=...`
+- 音源は API では付けられません。BGM は動画に入れておきます。著作権に問題のない音源を使ってください。
+- 動画を push してから GitHub Pages に反映されるまで数分かかります。公開時刻は push の30分以上あとにしておくと安全です。
+- GitHub の定期実行は混雑時に数分〜数十分遅れることがあります。
+- 動画は公開リポジトリに置かれます。見られて困る映像は入れないでください。
