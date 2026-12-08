@@ -166,7 +166,7 @@ def to_url(base: str, path_or_url: str) -> str:
 
 def main() -> int:
     dry_run = os.environ.get("DRY_RUN") == "1"
-    user_id = env("IG_USER_ID", required=not dry_run)
+    user_id = env("17841418388621218", required=not dry_run)
     token = env("EAAZAgriBuA6kBTLUH0wJ6DN6PoP4AvwHWtJkqBKgD4l7d6ZCZBH7LhIDqorfVcisF2VPRUC923rbfynCoNeozYVv7d94PW8UjqUOiyvZB8g329atEUejAW7Ph6UTonvaxqXxtHGZBLA7eypR2QXqVOpjfebSD88sdxMqkYJnkY3Nu7vAGBX69w5qo59qqJLBdlamu5x0YDBn3QC3Iydn2vyw3QuZAtGFpALMs3TlYrxZC0clL7eqtnLMQZDZD", required=not dry_run)
     base = env("VIDEO_BASE_URL")
 
