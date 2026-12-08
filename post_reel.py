@@ -9,7 +9,7 @@ Instagram Graph API（Instagram ログイン版）で投稿します。
 必要な環境変数:
   IG_USER_ID       17841418388621218
   IG_ACCESS_TOKEN  EAAZAgriBuA6kBTLUH0wJ6DN6PoP4AvwHWtJkqBKgD4l7d6ZCZBH7LhIDqorfVcisF2VPRUC923rbfynCoNeozYVv7d94PW8UjqUOiyvZB8g329atEUejAW7Ph6UTonvaxqXxtHGZBLA7eypR2QXqVOpjfebSD88sdxMqkYJnkY3Nu7vAGBX69w5qo59qqJLBdlamu5x0YDBn3QC3Iydn2vyw3QuZAtGFpALMs3TlYrxZC0clL7eqtnLMQZDZD
-  VIDEO_BASE_URL   https://make-a-information-site.github.io/soccer-teamsite/
+  VIDEO_BASE_URL   
 任意:
   GRAPH_API_VERSION  既定 v25.0
   DRY_RUN=1          実際には投稿せず、何をするかだけ表示
