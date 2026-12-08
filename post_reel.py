@@ -9,7 +9,7 @@ Instagram Graph API（Instagram ログイン版）で投稿します。
 必要な環境変数:
   IG_USER_ID       Instagram プロアカウントのユーザーID
   IG_ACCESS_TOKEN  EAAZAgriBuA6kBTJwfDgryNUb7iFldCcOWkDa1YGtZAGDWF369tIqtt1u6rUy9bMrFcB3qxozpOAZCW8W9sv6zuyzCujexuZAXQGN2j72fkDLXhGZCet6nhS8Ncgf9bIzyGdZBXjK12CzU8pUilLOZC5x1FwWfR4fdFXBRSWegeZAWT4Lnvlzhnput9Pj48Q2VWZC5AaSZBO59S8ZAeYPnOZAy0TFywZBjUddPtLt4I9hd57P1MOQbHqv9ZAUSRpQZDZD
-                   例: https://make-a-information-site.github.io/soccer-teamsite/
+  VIDEO_BASE_URL                 例: https://make-a-information-site.github.io/soccer-teamsite/
 任意:
   GRAPH_API_VERSION  既定 v25.0
   DRY_RUN=1          実際には投稿せず、何をするかだけ表示
