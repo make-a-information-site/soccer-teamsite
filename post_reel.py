@@ -8,8 +8,7 @@ Instagram Graph API（Instagram ログイン版）で投稿します。
 
 必要な環境変数:
   IG_USER_ID       Instagram プロアカウントのユーザーID
-  IG_ACCESS_TOKEN  EAAZAgriBuA6kBTFpjucDf1xrGRI5DQalPbdVfu5m7UTXCVsSnsa6JWimAoDMR3zaPxdiiGph8DPVYbubVx1Co6BWdEmcvOl6RaHJcPZCXxXJvc4ADpgbyfBsZBNcP3R8hfPX3L05qNHZBEbxi2qifAtUv2UXit1M7trkKuFzxIeAXe4DP13ki8RZCdXxsz9cBHnCCd0vlfPZAmQgRCbY3T9vm6jKmmoLTIYaivgH8bMPbdgkQNI8EOCwZDZD
-  VIDEO_BASE_URL   動画を公開しているURLの先頭
+  IG_ACCESS_TOKEN  EAAZAgriBuA6kBTJwfDgryNUb7iFldCcOWkDa1YGtZAGDWF369tIqtt1u6rUy9bMrFcB3qxozpOAZCW8W9sv6zuyzCujexuZAXQGN2j72fkDLXhGZCet6nhS8Ncgf9bIzyGdZBXjK12CzU8pUilLOZC5x1FwWfR4fdFXBRSWegeZAWT4Lnvlzhnput9Pj48Q2VWZC5AaSZBO59S8ZAeYPnOZAy0TFywZBjUddPtLt4I9hd57P1MOQbHqv9ZAUSRpQZDZD
                    例: https://make-a-information-site.github.io/soccer-teamsite/
 任意:
   GRAPH_API_VERSION  既定 v25.0
