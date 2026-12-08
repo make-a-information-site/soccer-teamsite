@@ -1,0 +1,51 @@
+name: Instagram リール自動投稿
+
+on:
+  schedule:
+    # 毎時5分に実行（UTC表記）。公開時刻を過ぎたリールがあれば投稿します
+    - cron: "5 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "投稿せずに確認だけする"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # posts.json に投稿結果を書き戻すため
+
+concurrency:
+  group: instagram-reels
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: リールを投稿
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          VIDEO_BASE_URL: ${{ vars.VIDEO_BASE_URL }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: python post_reel.py
+
+      - name: 投稿結果を保存
+        if: always()
+        run: |
+          if git diff --quiet posts.json; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add posts.json
+          git commit -m "Instagram 投稿結果を記録 [skip ci]"
+          git push
