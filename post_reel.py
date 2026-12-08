@@ -166,9 +166,9 @@ def to_url(base: str, path_or_url: str) -> str:
 
 def main() -> int:
     dry_run = os.environ.get("DRY_RUN") == "1"
-    user_id = env("17841418388621218", required=not dry_run)
+    user_id = env("IG_USER_ID", required=not dry_run)
     token = env("IG_ACCESS_TOKEN", required=not dry_run)
-    base = env("https://make-a-information-site.github.io/soccer-teamsite/")
+    base = env("VIDEO_BASE_URL")
 
     posts = load_posts()
     targets = due_posts(posts, datetime.now(JST))[:MAX_POSTS_PER_RUN]
