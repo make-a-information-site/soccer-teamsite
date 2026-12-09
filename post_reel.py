@@ -31,8 +31,8 @@ JST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent
 POSTS_FILE = ROOT / "posts.json"
 
-API_VERSION = os.environ.get("GRAPH_API_VERSION", "v25.0")
-API_HOST = f"https://graph.instagram.com/{API_VERSION}"
+API_VERSION = os.environ.get("GRAPH_API_VERSION", "v26.0")
+API_HOST = f"https://graph.facebook.com/{API_VERSION}"
 
 POLL_INTERVAL_SEC = 10
 POLL_TIMEOUT_SEC = 15 * 60  # 動画処理を最大15分待つ
